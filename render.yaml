@@ -1,0 +1,13 @@
+# ─────── Created: 2026-12-06 | Purpose: 1-Click Render Free Tier Blueprint for YHAGO RapidOCR Service ───────
+services:
+  - type: web
+    name: yhago-rapidocr
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ocr-service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: OCR_TOKEN
+        generateValue: true
